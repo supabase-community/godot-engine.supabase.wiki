@@ -180,10 +180,10 @@ Here you can find the complete list of APIs currenlty implemented with GDScript
 
 | Signal       | Description                                                                                              |
 |--------------|----------------------------------------------------------------------------------------------------------|
-| `delete(old_record : Dictionary)`                  | Emitted when the a `DELETE` event is received on this channel.     |
-| `insert(new_record : Dictionary)`                  | Emitted when the a `INSERT` event is received on this channel.     |  
-| `update(old_record : Dictionary, new_record : Dictionary)`| Emitted when the a `UPDATE` event is received on this channel.|    
-| `all(old_record : Dictionary, new_record : Dictionary)`| Emitted when the a `*` event is received on this channel.     |  
+| `delete(old_record : Dictionary, channel : RealtimeChannel)`    | Emitted when the a `DELETE` event is received on this channel.     |
+| `insert(new_record : Dictionary, channel : RealtimeChannel)`    | Emitted when the a `INSERT` event is received on this channel.     |  
+| `update(old_record : Dictionary, new_record : Dictionary, channel : RealtimeChannel)`| Emitted when the a `UPDATE` event is received on this channel.|    
+| `all(old_record : Dictionary, new_record : Dictionary, channel : RealtimeChannel)`| Emitted when the a `*` event is received on this channel.     |  
 
 
 *Some examples on how to use RealtimeChannel signals [here]().*  
