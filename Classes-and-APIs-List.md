@@ -172,9 +172,10 @@ Here you can find the complete list of APIs currenlty implemented with GDScript
 
 | Method       | Return | Description                                                           |
 |--------------|-----------------------------------------------------------------------| ---- |
-| `connect(event : String , to : Node, function : String)` | `int` | Connect a `SupabaseEvent` to a function to get realtime updates.        |  
-| `subscribe()` | `void` | Subscribe to this channel to receive events with connected signals.     |   
-| `unsubscribe()` | `void` | Unsubscribe from this channel to stop receiving events from this channel.        |  
+| `connect(event : String , to : Node, function : String)` | `RealtimeChannel` | Connect a `SupabaseEvent` to a function to get realtime updates.        |  
+| `on(event : String , to : Node, function : String)` | `RealtimeChannel` | Connect a `SupabaseEvent` to a function to get realtime updates.        |  
+| `subscribe()` | `RealtimeChannel` | Subscribe to this channel to receive events with connected signals.     |   
+| `unsubscribe()` | `RealtimeChannel` | Unsubscribe from this channel to stop receiving events from this channel.        |  
 
 *Some examples on how to use RealtimeChannel methods [here]().*
 
