@@ -1,4 +1,4 @@
-## Authentication
+# Authentication
 ### Sign in 
 ```gdscript
 [gdscript style]
@@ -23,7 +23,7 @@ func sign_in():
 
 <br/>
 
-## Database  
+# Database  
 ### Select query  
 ```gdscript
 [gdscript style]
@@ -49,7 +49,33 @@ func select():
 
 <br/>
 
-## Realtime
+### Full Text Search
+```gdscript
+[javascript style]
+
+var query = SupabaseQuery.new().from("books").text_seach("description", "other", "plain", "english").select(["author, title"])
+var task : DatabaseTask = yield(Supabase.database.query(query), "completed")
+print(task.data, " ", task.error)
+```
+
+<br/>
+
+### RPC Call
+```gdscript
+[javascript style]
+
+var task : DatabaseTask = yield(Supabase.database.rpc("increment_value", {row_id = 1}), "completed")
+print(task.data, " ", task.error)
+
+# RPC call with query
+var task : DatabaseTask = yield(Supabase.database.rpc("increment_value", {row_id = 1}, SupabaseQuery.new().select(["id", "name"]), "completed")
+print(task.data, " ", task.error)
+```
+
+<br/>
+
+
+# Realtime
 ### Insert events
 ```gdscript
 var client : RealtimeClient
@@ -60,9 +86,7 @@ func get_insert():
   client.connect_client()
   
 func _on_connected():
-  var channel : RealtimeChannel = client.channel("public", "test-table")
-  channel.connect("insert", self, "_on_insert")
-  channel.subscribe()
+  var channel : RealtimeChannel = client.channel("public", "test-table").connect("insert", self, "_on_insert").subscribe()
 
 func _on_insert(new_record : Dictionary, channel : RealtimeChannel):
     print("New Record inserted ", json_parse(new_record), " on ", channel.topic)
