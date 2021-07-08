@@ -45,8 +45,9 @@ Here you can find the complete list of APIs currenlty implemented with GDScript
 
 ### SupabaseDatabase (`Supabase.database`)
 | Method       | Return | Description                                                           |
-|--------------| --- | -----------------------------------------------------------------------|
-| `query(supabase_query : SupabaseQuery)` | DatabaseTask | Issue a query on Supabase Database.        |   
+|------------------------------------------| --- | ---------------------------------------------------|
+| `query(supabase_query : SupabaseQuery)` | DatabaseTask | Issue a query on Supabase Database.        |
+| `rpc(function_name : String, arguments : Dictionary = {}, supabase_query : SupabaseQuery = null)` | DatabaseTask | Call an function through RPC to your Database.        |     
 
 *Some examples on how to use Database methods [here]().*
 
@@ -233,6 +234,7 @@ Here you can find the complete list of APIs currenlty implemented with GDScript
 | `Is(column : String, value : String)` | |  
 | `In(column : String, array : PoolStringArray)` | |  
 | `Or(column : String, value : String)` | |  
+| `text_seach(column : String, query : String, type : String = "", config : String = "")` ||
 
 
 *Some examples on how to use SupabaseQuery methods [here]().*
