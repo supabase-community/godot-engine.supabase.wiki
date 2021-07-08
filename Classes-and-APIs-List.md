@@ -15,7 +15,8 @@ Here you can find the complete list of APIs currenlty implemented with GDScript
 | Method       | Return | Description                                                                              |
 |--------------|------------------------------------------------------------------------------------------| -- |
 | `sign_up(email : String, password : String)` | `AuthTask` | Allow a user to sign up and create a new account.        |              
-| `sign_in(email : String, password : String)` | `AuthTask`  | Allow a user to sign in with email/password combination. |  
+| `sign_in(email : String, password : String)` | `AuthTask`  | Allow a user to sign in with email/password combination. |             
+| `sign_in_with_provider(provider : String)` | `void`  | Allow a user to sign in with a provider (SupabaseAuth.Providers). |  
 | `sign_out()` | `AuthTask`  | Allow a user to sign out. |  
 | `send_magic_link(email : String)` | `AuthTask`  | Allow a user to sign in using a magic link. |  
 | `update(email : String, password : String, data : Dictionary = {})` | `AuthTask`  | Allow a user to update personal information/metadata. |  
