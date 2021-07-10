@@ -91,3 +91,13 @@ func _on_connected():
 func _on_insert(new_record : Dictionary, channel : RealtimeChannel):
     print("New Record inserted ", json_parse(new_record), " on ", channel.topic)
 ```
+
+<br/>
+
+# Storage
+### Create a bucket and upload a file
+```gdscript
+var task : StorageTask = yield(Supabase.storage.create_bucket("new_bucket", "new_bucket"), "completed")
+print("data: ",task.data, " || error: ", task.error)
+var upload : StorageTask = yield(Supabase.storage.from(task.data.name).upload("files/file.txt", "res://file.txt"), "completed")
+```
