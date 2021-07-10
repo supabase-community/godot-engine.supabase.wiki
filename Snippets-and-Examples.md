@@ -102,7 +102,7 @@ print("data: ",task.data, " || error: ", task.error)
 var upload : StorageTask = yield(Supabase.storage.from(task.data.name).upload("files/file.txt", "res://file.txt"), "completed")
 ```
 or
-```
+```gdscript
 func create_bucket() -> void:
     Supabase.storage.connect("created_bucket", self, "_on_bucket_created")
     Supabase.storage.create_bucket("another_bucket", "another_bucket")
