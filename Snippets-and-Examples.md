@@ -101,3 +101,12 @@ var task : StorageTask = yield(Supabase.storage.create_bucket("new_bucket", "new
 print("data: ",task.data, " || error: ", task.error)
 var upload : StorageTask = yield(Supabase.storage.from(task.data.name).upload("files/file.txt", "res://file.txt"), "completed")
 ```
+or
+```
+func create_bucket() -> void:
+    Supabase.storage.connect("created_bucket", self, "_on_bucket_created")
+    Supabase.storage.create_bucket("another_bucket", "another_bucket")
+    
+func _on_bucket_created(bucket : StorageBucket) -> void:
+    var upload : StorageTask = yield(bucket.upload("files/file.txt", "res://file.txt"), "completed")
+```
