@@ -17,3 +17,6 @@ After installing this library, always remember to enable it from your project se
 To configure the plugin in order to connect to your Supabase project, edit the configuration settings in the `.env` file at `addons/supabase/.env`
 ![keys](https://imgur.com/eyqLGQg.png)
 ![file](https://imgur.com/1kFWcVA.png)
+
+**Important!** Always make sure to add `*.env` to the resource to export.
+![env](https://imgur.com/yftoBji.png)
